@@ -1,27 +1,17 @@
-name= "John DOe"
-age= 30
+#Understanding data structures in python-->
 
+Emergency_exits=(("Mina Lobby",1,12.5),
+                 ("ER Back",1, 87.3),
+                 ("ICU",3,45.0))
 
-print(name)
+#print("Exit near ICU",Emergency_exits,[2])
 
-print (age)
-print(age, "is", name)
-site_name="Power Learn Project"
-print(site_name)
-site_name ="I love coding"
+# Access data
+print("Exit near ICU:", emergency_exits[2][0])  # ICU Wing
 
-print(site_name)
-
-languages = ["Python", "Dart", "Web", 23]
-print(languages[1])
-
-
-# Personal Greeting Program
-# Asking the user for their name
-name = input("What is your name? ")
-
-# Ask the user for their favorite color
-favorite_color = input("What is your favorite color? ")
-
-# Print the personalized greeting
-print(f"Hello, {name}! Your favorite color, {favorite_color}, is awesome!")
+# Try to modify (will fail)
+try:
+    emergency_exits[1] = ("Lab Zone", 2, 33.1)
+except TypeError as e:
+    print("Security Alert! ", e) 
+    # Output: 'tuple' object does not support item assignment
